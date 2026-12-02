@@ -38,13 +38,13 @@
       "source": "registry",
       "testable": false
     },
-    "com.unity.ide.visualstudio@2.0.28": {
+    "com.unity.ide.visualstudio@2.0.29": {
       "name": "com.unity.ide.visualstudio",
       "displayName": "Visual Studio Editor",
-      "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.ide.visualstudio@b5edea5f33f4",
-      "fingerprint": "b5edea5f33f465d32f460eacd830347ed935b65f",
+      "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.ide.visualstudio@42af3a235209",
+      "fingerprint": "42af3a235209974579e5d38b6839611458b5a0dd",
       "editorCompatibility": "2021.3.0a1",
-      "version": "2.0.28",
+      "version": "2.0.29",
       "source": "registry",
       "testable": false
     },
@@ -407,15 +407,6 @@
       "source": "builtin",
       "testable": false
     },
-    "com.unity.test-framework@1.8.0": {
-      "name": "com.unity.test-framework",
-      "displayName": "Test Framework",
-      "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.test-framework@01a8b42f9cf6",
-      "fingerprint": "01a8b42f9cf63ff6c81da13c94a521aa4e09d268",
-      "version": "1.8.0",
-      "source": "builtin",
-      "testable": false
-    },
     "com.unity.splines@2.9.2": {
       "name": "com.unity.splines",
       "displayName": "Splines",
@@ -473,15 +464,6 @@
       "source": "registry",
       "testable": false
     },
-    "com.unity.ext.nunit@2.1.0": {
-      "name": "com.unity.ext.nunit",
-      "displayName": "Custom NUnit",
-      "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.ext.nunit@0198eae3b53e",
-      "fingerprint": "0198eae3b53e4b243332e89e4af7bd396715ad55",
-      "version": "2.1.0",
-      "source": "builtin",
-      "testable": false
-    },
     "com.unity.mathematics@1.4.0": {
       "name": "com.unity.mathematics",
       "displayName": "Mathematics",
@@ -511,12 +493,30 @@
       "source": "registry",
       "testable": false
     },
+    "com.unity.test-framework@1.8.0": {
+      "name": "com.unity.test-framework",
+      "displayName": "Test Framework",
+      "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.test-framework@01a8b42f9cf6",
+      "fingerprint": "01a8b42f9cf63ff6c81da13c94a521aa4e09d268",
+      "version": "1.8.0",
+      "source": "builtin",
+      "testable": false
+    },
     "com.unity.test-framework.performance@6.6.0": {
       "name": "com.unity.test-framework.performance",
       "displayName": "Performance testing API",
       "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.test-framework.performance@816c370aad5b",
       "fingerprint": "816c370aad5bf8dd4700e355114511008d41f388",
       "version": "6.6.0",
+      "source": "builtin",
+      "testable": false
+    },
+    "com.unity.ext.nunit@2.1.0": {
+      "name": "com.unity.ext.nunit",
+      "displayName": "Custom NUnit",
+      "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.ext.nunit@0198eae3b53e",
+      "fingerprint": "0198eae3b53e4b243332e89e4af7bd396715ad55",
+      "version": "2.1.0",
       "source": "builtin",
       "testable": false
     }
