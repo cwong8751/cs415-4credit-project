@@ -1,5 +1,7 @@
+using JetBrains.Annotations;
 using System;
 using System.Data;
+using Unity.Profiling;
 using Unity.XR.Oculus.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -55,10 +57,26 @@ public class PlayerMotorcycleController : MonoBehaviour
     public TMPro.TMP_Text gearText;
     public TMPro.TMP_Text speedText;
     public Slider tachometer;
+
+    // turning related
+    float leanAngle;
+    public float maxLeanAngle = 40f; // edge of the lean angle of the stock suzuki gw250 at moderate speeds
+    public float maxYawRateDegree = 120f;
+    public float steerRate = 5f;
+    public float leanSmoothFactor = 6f;
+    public float steeringRecenterRate = 10f;
+    public Transform motorcycleModel; // reference to mcycle prefab itself to control its leaning
+
+    // since the default meshy model needs to be rotated -90, 0, -90 to stay upright, save the local rotation to multiply it to the lean 
+    Quaternion baseRotation; 
+
+
+    float steering;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        baseRotation = motorcycleModel.localRotation;
     }
 
     // Update is called once per frame
@@ -87,32 +105,104 @@ public class PlayerMotorcycleController : MonoBehaviour
 
         if(Keyboard.current.upArrowKey.isPressed)
         {
-            throttle = Mathf.MoveTowards(throttle, 1f, throttleRiseRate);
+            throttle = Mathf.MoveTowards(throttle, 1f, throttleRiseRate * Time.deltaTime);
         }
         else
         {
-            throttle = Mathf.MoveTowards(throttle, 0f, throttleFallRate);
+            throttle = Mathf.MoveTowards(throttle, 0f, throttleFallRate * Time.deltaTime);
         }
 
        
 
         if(Keyboard.current.downArrowKey.isPressed)
         {
-            brake = Mathf.MoveTowards(brake, 1f, brakeRiseRate);
+            brake = Mathf.MoveTowards(brake, 1f, brakeRiseRate * Time.deltaTime);
         }
         else
         {
-            brake = Mathf.MoveTowards(brake, 0f, brakeFallRate);
+            brake = Mathf.MoveTowards(brake, 0f, brakeFallRate * Time.deltaTime);
         }
 
         if(Keyboard.current.leftArrowKey.isPressed)
         {
+            if (steering > 0f) steering = 0f;
+            steering = Mathf.MoveTowards(steering, -1, steerRate * Time.deltaTime);
 
+            // calculate turn rate depending on speed
+            float maxLateralAcceleration = gravity * Mathf.Tan(maxLeanAngle * Mathf.Deg2Rad);
+            float yawLimitDegrees;
+
+            if(wheelSpeed > 0.1f)
+            {
+                yawLimitDegrees = Mathf.Min(maxYawRateDegree, maxLateralAcceleration / wheelSpeed * Mathf.Rad2Deg);
+            }
+            else
+            {
+                yawLimitDegrees = maxYawRateDegree;
+            }
+
+            float yawRateDegrees = steering * yawLimitDegrees * Mathf.Clamp01(wheelSpeed / 1.5f);
+            transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+
+            // lean physics 
+            float yawRateRadians = yawRateDegrees * Mathf.Deg2Rad;
+            float targetLean = Mathf.Atan(wheelSpeed * yawRateRadians / gravity) * Mathf.Rad2Deg;
+            leanAngle = Mathf.Lerp(leanAngle, targetLean, leanSmoothFactor * Time.deltaTime);
+            motorcycleModel.localRotation = Quaternion.AngleAxis(-leanAngle, Vector3.forward) * baseRotation;
         }
 
         if(Keyboard.current.rightArrowKey.isPressed)
         {
+            if (steering < 0f) steering = 0f; // reset steering so that it doesnt steer the opposite direction initially 
+            steering = Mathf.MoveTowards(steering, 1, steerRate * Time.deltaTime);
 
+            // calculate turn rate depending on speed
+            float maxLateralAcceleration = gravity * Mathf.Tan(maxLeanAngle * Mathf.Deg2Rad);
+            float yawLimitDegrees;
+
+            if (wheelSpeed > 0.1f)
+            {
+                yawLimitDegrees = Mathf.Min(maxYawRateDegree, maxLateralAcceleration / wheelSpeed * Mathf.Rad2Deg);
+            }
+            else
+            {
+                yawLimitDegrees = maxYawRateDegree;
+            }
+
+            float yawRateDegrees = steering * yawLimitDegrees * Mathf.Clamp01(wheelSpeed / 1.5f);
+            transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+
+            // lean physics 
+            float yawRateRadians = yawRateDegrees * Mathf.Deg2Rad;
+            float targetLean = Mathf.Atan(wheelSpeed * yawRateRadians / gravity) * Mathf.Rad2Deg;
+            leanAngle = Mathf.Lerp(leanAngle, targetLean, leanSmoothFactor * Time.deltaTime);
+            motorcycleModel.localRotation = Quaternion.AngleAxis(-leanAngle, Vector3.forward) * baseRotation;
+        }
+
+        if(!Keyboard.current.leftArrowKey.isPressed && !Keyboard.current.rightArrowKey.isPressed)
+        {
+            steering = Mathf.MoveTowards(steering, 0, steeringRecenterRate * Time.deltaTime);
+
+            float maxLateralAcceleration = gravity * Mathf.Tan(maxLeanAngle * Mathf.Deg2Rad);
+            float yawLimitDegrees;
+
+            if (wheelSpeed > 0.1f)
+            {
+                yawLimitDegrees = Mathf.Min(maxYawRateDegree, maxLateralAcceleration / wheelSpeed * Mathf.Rad2Deg);
+            }
+            else
+            {
+                yawLimitDegrees = maxYawRateDegree;
+            }
+
+            float yawRateDegrees = steering * yawLimitDegrees * Mathf.Clamp01(wheelSpeed / 1.5f);
+            transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+
+            // lean eases back toward upright as steering reaches 0
+            float yawRateRadians = yawRateDegrees * Mathf.Deg2Rad;
+            float targetLean = Mathf.Atan(wheelSpeed * yawRateRadians / gravity) * Mathf.Rad2Deg;
+            leanAngle = Mathf.Lerp(leanAngle, targetLean, leanSmoothFactor * Time.deltaTime);
+            motorcycleModel.localRotation = Quaternion.AngleAxis(-leanAngle, Vector3.forward) * baseRotation;
         }
 
         // update the speed text

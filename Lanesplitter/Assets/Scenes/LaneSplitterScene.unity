@@ -2226,6 +2226,11 @@ MonoBehaviour:
   gearText: {fileID: 215605401}
   speedText: {fileID: 466071250}
   tachometer: {fileID: 1110794799}
+  maxLeanAngle: 40
+  maxYawRateDegree: 120
+  steerRate: 5
+  leanSmoothFactor: 6
+  motorcycleModel: {fileID: 554383993}
 --- !u!1 &1927489694
 GameObject:
   m_ObjectHideFlags: 0

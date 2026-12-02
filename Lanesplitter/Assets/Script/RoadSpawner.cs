@@ -9,7 +9,7 @@ public class RoadSpawner : MonoBehaviour
     public Transform playerMotorcycle;
 
     public float individualRoadLength = 0f;
-    public int startingRoadCount = 20;
+    public int startingRoadCount = 50;
     public float keepZoneBeforeDespawn = 50f;
     private float spawnLocationZ = 0f;
 
@@ -33,6 +33,10 @@ public class RoadSpawner : MonoBehaviour
         // if player has gone past the safe zone, despawn the road 
         if(playerMotorcycle.position.z - keepZoneBeforeDespawn > spawnLocationZ - (individualRoadLength * spawnedRoads.Count))
         {
+            SpawnNewRoad();
+            SpawnNewRoad();
+            SpawnNewRoad();
+            SpawnNewRoad();
             SpawnNewRoad();
             DestroyRoad();
         }
