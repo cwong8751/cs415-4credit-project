@@ -39,6 +39,9 @@ public class RoadSpawner : MonoBehaviour
             SpawnNewRoad();
             SpawnNewRoad();
             DestroyRoad();
+            DestroyRoad();
+            DestroyRoad();
+            DestroyRoad();
         }
     }
 

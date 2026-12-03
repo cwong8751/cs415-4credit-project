@@ -66,17 +66,46 @@ public class PlayerMotorcycleController : MonoBehaviour
     public float leanSmoothFactor = 6f;
     public float steeringRecenterRate = 10f;
     public Transform motorcycleModel; // reference to mcycle prefab itself to control its leaning
+    float currentYawRate;
 
     // since the default meshy model needs to be rotated -90, 0, -90 to stay upright, save the local rotation to multiply it to the lean 
     Quaternion baseRotation; 
-
-
     float steering;
+
+    // player values 
+    public float totalHealth = 100;
+    public float totalGas = 100;
+
+    float currentHealth;
+    float currentGas;
+    float score;
+
+    public Slider GasGauge;
+    public Slider HealthGauge;
+    public TMPro.TMP_Text scoreText;
+
+    // collison related (walls)
+    public Rigidbody rb;
+
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         baseRotation = motorcycleModel.localRotation;
+
+        // init player values
+        currentHealth = totalHealth;
+        currentGas = totalGas;
+        score = 0;
+
+        // update vals 
+        GasGauge.value = currentGas * 0.01f;
+        HealthGauge.value = currentHealth * 0.01f;
+        scoreText.text = "Score: " + score;
+
+        // get rigid body
+        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -142,7 +171,8 @@ public class PlayerMotorcycleController : MonoBehaviour
             }
 
             float yawRateDegrees = steering * yawLimitDegrees * Mathf.Clamp01(wheelSpeed / 1.5f);
-            transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+            //transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+            currentYawRate = yawRateDegrees; // since we are using rigidbody 
 
             // lean physics 
             float yawRateRadians = yawRateDegrees * Mathf.Deg2Rad;
@@ -170,7 +200,8 @@ public class PlayerMotorcycleController : MonoBehaviour
             }
 
             float yawRateDegrees = steering * yawLimitDegrees * Mathf.Clamp01(wheelSpeed / 1.5f);
-            transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+            // transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+            currentYawRate = yawRateDegrees; // since we are using rigidbody 
 
             // lean physics 
             float yawRateRadians = yawRateDegrees * Mathf.Deg2Rad;
@@ -196,7 +227,8 @@ public class PlayerMotorcycleController : MonoBehaviour
             }
 
             float yawRateDegrees = steering * yawLimitDegrees * Mathf.Clamp01(wheelSpeed / 1.5f);
-            transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+            // transform.Rotate(0f, yawRateDegrees * Time.deltaTime, 0f);
+            currentYawRate = yawRateDegrees; // since we are using rigidbody 
 
             // lean eases back toward upright as steering reaches 0
             float yawRateRadians = yawRateDegrees * Mathf.Deg2Rad;
@@ -212,7 +244,7 @@ public class PlayerMotorcycleController : MonoBehaviour
         float smoothRpm = currentRpm;
         smoothRpm = Mathf.Lerp(smoothRpm, currentRpm, 15f * Time.deltaTime);
         tachometer.value = Mathf.InverseLerp(0f, maxRpm, smoothRpm);
-        transform.Translate(Vector3.forward * wheelSpeed * Time.deltaTime);
+        // transform.Translate(Vector3.forward * wheelSpeed * Time.deltaTime);
     }
 
     public float getEngineBrakingForce(float rpm)
@@ -257,6 +289,9 @@ public class PlayerMotorcycleController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // clamp wheel speed when in collision 
+        wheelSpeed = Mathf.Min(wheelSpeed, rb.linearVelocity.magnitude + 0.5f);
+
         float deltaTime = Time.fixedDeltaTime;
         float radPerRpm = 2f * Mathf.PI / 60f;
         float gearRatio = getOverallRatio();
@@ -306,5 +341,10 @@ public class PlayerMotorcycleController : MonoBehaviour
 
         }
         engineSpeed = currentRpm;
+
+        // new move because using rigidbody 
+        Quaternion newRotation = rb.rotation * Quaternion.Euler(0f, currentYawRate * Time.fixedDeltaTime, 0f);
+        rb.MoveRotation(newRotation);
+        rb.linearVelocity = newRotation * Vector3.forward * wheelSpeed;
     }
 }
