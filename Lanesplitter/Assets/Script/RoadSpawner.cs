@@ -13,6 +13,9 @@ public class RoadSpawner : MonoBehaviour
     public float keepZoneBeforeDespawn = 50f;
     private float spawnLocationZ = 0f;
 
+    public float stopSpawningDistance = 200f; // cap to stop spawning roads, replacing the older method so that we can spawn more and it doesnt look weird. 
+
+
     public Queue<GameObject> spawnedRoads = new Queue<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -30,19 +33,42 @@ public class RoadSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // if player has gone past the safe zone, despawn the road 
-        if(playerMotorcycle.position.z - keepZoneBeforeDespawn > spawnLocationZ - (individualRoadLength * spawnedRoads.Count))
+        // spawn until we hit the stop spawning distance 
+        while(spawnLocationZ < playerMotorcycle.transform.position.z + stopSpawningDistance)
         {
             SpawnNewRoad();
-            SpawnNewRoad();
-            SpawnNewRoad();
-            SpawnNewRoad();
-            SpawnNewRoad();
-            DestroyRoad();
-            DestroyRoad();
-            DestroyRoad();
-            DestroyRoad();
         }
+
+        // despawn the last roads 
+        while (spawnedRoads.Count > 0)
+        {
+            GameObject oldestRoad = spawnedRoads.Peek();
+
+            float roadDistanceToPlayer = oldestRoad.transform.position.z + individualRoadLength;
+            if(roadDistanceToPlayer < playerMotorcycle.position.z - keepZoneBeforeDespawn)
+            {
+                spawnedRoads.Dequeue();
+                DestroyRoad();
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        //// if player has gone past the safe zone, despawn the road 
+        //if(playerMotorcycle.position.z - keepZoneBeforeDespawn > spawnLocationZ - (individualRoadLength * spawnedRoads.Count))
+        //{
+        //    SpawnNewRoad();
+        //    SpawnNewRoad();
+        //    SpawnNewRoad();
+        //    SpawnNewRoad();
+        //    SpawnNewRoad();
+        //    DestroyRoad();
+        //    DestroyRoad();
+        //    DestroyRoad();
+        //    DestroyRoad();
+        //}
     }
 
     void SpawnNewRoad()

@@ -79,6 +79,7 @@ public class PlayerMotorcycleController : MonoBehaviour
     float currentHealth;
     float currentGas;
     float score;
+    float distanceTraveled = 0f; // meters 
 
     public Slider GasGauge;
     public Slider HealthGauge;
@@ -119,17 +120,17 @@ public class PlayerMotorcycleController : MonoBehaviour
         if(Keyboard.current.xKey.wasPressedThisFrame)
         {
             Shift(1);
-            if (gear == 0) gearText.text = "Gear: 1";
-            else if (gear == 1) gearText.text = "Gear: N";
-            else gearText.text = "Gear: " + gear;
+            if (gear == 0) gearText.text = "1";
+            else if (gear == 1) gearText.text = "N";
+            else gearText.text = gear.ToString();
         }
 
         if(Keyboard.current.zKey.wasPressedThisFrame)
         {
             Shift(-1);
-            if (gear == 0) gearText.text = "Gear: 1";
-            else if (gear == 1) gearText.text = "Gear: N";
-            else gearText.text = "Gear: " + gear;
+            if (gear == 0) gearText.text = "1";
+            else if (gear == 1) gearText.text = "N";
+            else gearText.text = gear.ToString();
         }
 
         if(Keyboard.current.upArrowKey.isPressed)
@@ -238,13 +239,17 @@ public class PlayerMotorcycleController : MonoBehaviour
         }
 
         // update the speed text
-        speedText.text = (wheelSpeed * 3.6).ToString("F0") + " km/h";
+        speedText.text = (wheelSpeed * 3.6).ToString("F0"); // no need attach unit because unit is in canvas 
 
         // update tachometer
         float smoothRpm = currentRpm;
         smoothRpm = Mathf.Lerp(smoothRpm, currentRpm, 15f * Time.deltaTime);
         tachometer.value = Mathf.InverseLerp(0f, maxRpm, smoothRpm);
         // transform.Translate(Vector3.forward * wheelSpeed * Time.deltaTime);
+
+        // update the score. right now, distance travelled is tied to the score 
+        score = distanceTraveled; // use distance in m
+        scoreText.text = "Score: " + Mathf.Round(score);
     }
 
     public float getEngineBrakingForce(float rpm)
@@ -346,5 +351,8 @@ public class PlayerMotorcycleController : MonoBehaviour
         Quaternion newRotation = rb.rotation * Quaternion.Euler(0f, currentYawRate * Time.fixedDeltaTime, 0f);
         rb.MoveRotation(newRotation);
         rb.linearVelocity = newRotation * Vector3.forward * wheelSpeed;
+
+        // record traveled distance 
+        distanceTraveled += wheelSpeed * Time.fixedDeltaTime;
     }
 }

@@ -9,6 +9,15 @@
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.9f1\\Editor\\Data\\Resources\\PackageManager\\BuiltInPackages\\BuiltInPackagesCombined.sha1"
   ],
   "outputs": {
+    "com.unity.2d.sprite@1.0.0": {
+      "name": "com.unity.2d.sprite",
+      "displayName": "2D Sprite",
+      "resolvedPath": "C:\\Users\\carl\\Documents\\GitHub\\cs415-4credit-project\\Lanesplitter\\Library\\PackageCache\\com.unity.2d.sprite@752945c75a6f",
+      "fingerprint": "752945c75a6f582fe9c61947f5abc1d0e29a7348",
+      "version": "1.0.0",
+      "source": "builtin",
+      "testable": false
+    },
     "com.unity.cinemachine@6.6.0": {
       "name": "com.unity.cinemachine",
       "displayName": "Cinemachine",

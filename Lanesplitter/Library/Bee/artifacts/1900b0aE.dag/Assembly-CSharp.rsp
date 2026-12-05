@@ -439,6 +439,7 @@
 -r:"Library/PackageCache/com.unity.ext.nunit@0198eae3b53e/net472/unity-custom/nunit.framework.dll"
 -r:"Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/HKTenementPack.Editor.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.2D.Sprite.Editor.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Cinemachine.Editor.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Cinemachine.ref.dll"
@@ -501,6 +502,8 @@
 "Assets/Script/BuildingSpawner.cs"
 "Assets/Script/PlayerMotorcycleController.cs"
 "Assets/Script/RoadSpawner.cs"
+"Assets/Script/TrafficCarController.cs"
+"Assets/Script/TrafficSpawner.cs"
 -langversion:9.0
 /deterministic
 /optimize+
